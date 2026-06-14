@@ -39,7 +39,7 @@ Expected result: the command exits with code `0` and prints `OK` for required in
 
 ## 4. Run The Default Provided Workflow
 
-This is the recommended first reproducibility run because it does not need API keys or raw street-view images:
+This is the recommended first reproducibility check because it does not need API keys or raw street-view images. It uses the provided key results, rather than downloading new panoramas or making new LLM calls:
 
 ```bash
 python run_all.py --mode provided
@@ -66,6 +66,8 @@ For a faster integrity check that skips the association step:
 ```bash
 python run_all.py --mode provided --smoke
 ```
+
+If the goal is to test the fresh data path, use Section 7. That path downloads a small panorama sample, crops images, and optionally sends those crops to the final-prompt LLM detector.
 
 ## 5. Recompute Validation Metrics Only
 
@@ -123,23 +125,117 @@ Reference copies are written to:
 outputs/figures/reference_assets/
 ```
 
-## 7. Run The Package-Only 20-Panorama Smoke Test
+## 7. Run A Fresh 20-Panorama Pipeline
 
-This test uses only code under `reproducibility_package/`. It fetches a small OSM subset, downloads Amsterdam panorama metadata and images, creates left/right 640 px crops, and optionally runs final-prompt LLM detection.
+This section runs the fresh acquisition/detection path on a small sample. It uses only code under `reproducibility_package/` and keeps raw images/crops under `outputs/`, which is ignored by Git.
 
-With API keys in the repository-level config file used during local testing:
-
-```bash
-python scripts/09_smoke_20_package_only.py --env-file ../configs/api_keys.env
-```
-
-For a no-LLM-key or offline detection environment, run through crop generation only:
+### 7.1 Acquire Study-Area Context
 
 ```bash
-python scripts/09_smoke_20_package_only.py --env-file ../configs/api_keys.env --skip-detect
+python scripts/01_get_study_area.py
+python scripts/02_get_osm.py
+python scripts/03_get_bag.py
 ```
 
-Useful options:
+These scripts derive or fetch the Amsterdam Centrum boundary, study-area OSM layers, and PDOK BAG `verblijfsobject` records. They are useful for checking that the external spatial-data acquisition code still works. The default downstream reproducibility workflow uses the packaged OSM/BAG-derived products.
+
+### 7.2 Download Panorama Metadata
+
+Start with metadata only:
+
+```bash
+python scripts/04_download_streetview.py \
+  --metadata-only \
+  --max-items 20 \
+  --output-dir outputs/streetview_download
+```
+
+Expected metadata output:
+
+```text
+outputs/streetview_download/metadata/panorama_metadata_smoke_filtered.csv
+```
+
+### 7.3 Download Images And Make Crops
+
+Download the small panorama sample and create left/right 640 px crops:
+
+```bash
+python scripts/04_download_streetview.py \
+  --skip-download \
+  --metadata-csv outputs/streetview_download/metadata/panorama_metadata_smoke_filtered.csv \
+  --download-images \
+  --make-crops \
+  --views left90 right90 \
+  --out-size 640 \
+  --output-dir outputs/streetview_download
+```
+
+Expected outputs:
+
+```text
+outputs/streetview_download/images/
+outputs/streetview_download/crops/left90/
+outputs/streetview_download/crops/right90/
+outputs/streetview_download/image_download_manifest.csv
+outputs/streetview_download/crop_manifest.csv
+```
+
+Generated images and crops are local outputs only. They are not redistributed in the submission package.
+
+### 7.4 Run Final-Prompt LLM Detection On The Crops
+
+With a dotenv file that contains a supported Gemini or OpenAI key, run detection on one crop view:
+
+```bash
+python scripts/05_detect.py \
+  --env-file ../configs/api_keys.env \
+  --provider google \
+  --model gemini-3-flash-preview \
+  --prompt-dir prompts/final \
+  --image-dir outputs/streetview_download/crops/right90 \
+  --output-dir outputs/detections/smoke_right90 \
+  --limit 20
+```
+
+Expected outputs:
+
+```text
+outputs/detections/smoke_right90/streetview_waste_labels.csv
+outputs/detections/smoke_right90/streetview_waste_labels.jsonl
+```
+
+Repeat with `outputs/streetview_download/crops/left90` if both views should be classified.
+
+### 7.5 Prepare GCS-Hosted Batch Requests
+
+For a GCS-backed workflow similar to the manuscript-scale run, upload crops and prepare hosted-image Gemini request/provenance files:
+
+```bash
+python scripts/04_upload_gcs.py \
+  --bucket <unique-bucket-name> \
+  --source outputs/streetview_download/crops/right90 \
+  --prefix ams_amsterdam_centrum/smoke_20/right90 \
+  --manifest outputs/gcs/smoke_right90_gcs_manifest.csv
+
+python scripts/05_detect.py \
+  --provider google \
+  --model gemini-3-flash-preview \
+  --env-file ../configs/api_keys.env \
+  --prompt-dir prompts/final \
+  --image-dir outputs/streetview_download/crops/right90 \
+  --image-url-manifest outputs/gcs/smoke_right90_gcs_manifest.csv \
+  --image-url-manifest-root outputs/streetview_download/crops/right90 \
+  --output-dir outputs/detections/smoke_right90_batch \
+  --batch \
+  --batch-chunk-size 500
+```
+
+Standalone `--batch` mode prepares request/provenance files. It does not submit or poll remote Gemini batch jobs.
+
+### 7.6 Use The Convenience Smoke Wrapper
+
+The step-by-step commands above can also be run as a single 20-panorama smoke test:
 
 ```bash
 python scripts/09_smoke_20_package_only.py \
@@ -151,17 +247,19 @@ python scripts/09_smoke_20_package_only.py \
   --detect-limit 20
 ```
 
-Expected outputs:
+For a no-LLM-key or offline detection environment, run through crop generation only:
 
-```text
-outputs/smoke_20/metadata/panorama_metadata_smoke_filtered.csv
-outputs/smoke_20/image_download_manifest.csv
-outputs/smoke_20/crop_manifest.csv
-outputs/smoke_20/detections/google/streetview_waste_labels.csv
-outputs/smoke_20/detections/google/streetview_waste_labels.jsonl
+```bash
+python scripts/09_smoke_20_package_only.py \
+  --env-file ../configs/api_keys.env \
+  --skip-detect
 ```
 
-Generated images and crops are local outputs only. They are ignored by the package `.gitignore` and should not be uploaded as manuscript supplement files.
+Wrapper outputs are written under:
+
+```text
+outputs/smoke_20/
+```
 
 ## 8. Configure API Keys For Fresh Detection
 
