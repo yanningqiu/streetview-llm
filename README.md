@@ -1,7 +1,6 @@
 # Street-View Waste Detection Reproducibility Package
 
 This folder contains the standalone submission-oriented workflow for the Amsterdam Centrum street-view waste detection study.
-It is intentionally scoped to the final 100 m grid analysis only. The 50 m, hexbin, and cross-scale branches are not required for the manuscript workflow packaged here.
 
 Raw street-view imagery is not redistributed. The package provides code for metadata download, optional image download/cropping, detection, validation, OSM/BAG acquisition, 100 m grid analysis, and manuscript figure/table reproduction. It also ships the key provided results needed to run the default workflow without the raw images.
 
