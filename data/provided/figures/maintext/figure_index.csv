@@ -1,0 +1,9 @@
+figure,file_base,title,orientation,source_file
+Figure 1,Figure_1,Temporal and spatial distribution of the street-view panorama dataset,landscape,data/ams_amsterdam_centrum/figures/analysis_batch_20260226/full_suite_blackframe/main_text_figures/imagery/imagery_timestamp_year_and_map_total
+Figure 2,Figure_2,MLLM validation performance for waste detection,landscape,manuscript_cowork/20260603_revision/assets_20260603_revision/figures/maintext/Figure_1_performance_total_mae_landscape
+Figure 3,Figure_3,Yearly category composition of detected urban waste,landscape,manuscript_cowork/20260423/assets_20260423/figures/maintext/Figure_2
+Figure 4,Figure_4,Overall temporal trends of waste detection,landscape,manuscript_cowork/20260423/assets_20260423/figures/maintext/Figure_3
+Figure 5,Figure_5,Mean waste presence rates across Amsterdam Centrum at the 100 m grid level,landscape,manuscript_cowork/20260423/assets_20260423/figures/maintext/Figure_4
+Figure 6,Figure_6,Spatial hotspot and recurrence patterns of waste presence rates,portrait,manuscript_cowork/20260603_revision/assets_20260603_revision/figures/maintext/Figure_5_portrait_presence_mean_2020_recurrence
+Figure 7,Figure_7,Raw Spearman correlations between waste presence rates and urban-environment indicators,landscape,manuscript_cowork/20260423/assets_20260423/figures/maintext/Figure_6
+Figure 8,Figure_8,Spatially adjusted covariate effects for waste presence,landscape,reproducibility_package/data/provided/figures/maintext/Figure_8

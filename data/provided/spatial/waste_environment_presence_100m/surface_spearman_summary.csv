@@ -1,0 +1,25 @@
+outcome_slug,outcome_label,predictor,predictor_label,predictor_group,spearman_rho,p_value,n,q_value_bh
+total,Total waste,green_share,Green share,surface,-0.1824546492837746,6.249419511093422e-07,736,1.6665118696249125e-06
+total,Total waste,water_share,Water share,surface,-0.15860110797942314,1.540498630874446e-05,736,3.361087921907882e-05
+total,Total waste,building_share,Building share,surface,0.34679074739341653,3.1769623055703073e-22,736,2.541569844456246e-21
+total,Total waste,road_all_length_m_per_km2,Road length density,surface,0.06661618148972162,0.07088920026509597,736,0.09451893368679463
+litter,Litter,green_share,Green share,surface,-0.15590978868319247,2.1516443427041886e-05,736,4.303288685408377e-05
+litter,Litter,water_share,Water share,surface,-0.2268818680338179,4.783184484566676e-10,736,2.2959285525920043e-09
+litter,Litter,building_share,Building share,surface,0.22887383327895014,3.337907413163626e-10,736,2.0027444478981757e-09
+litter,Litter,road_all_length_m_per_km2,Road length density,surface,0.21856584445859978,2.072024604050097e-09,736,8.288098416200388e-09
+garbage_bag,Garbage bag,green_share,Green share,surface,-0.2087195704482423,1.0914800939627844e-08,736,3.2744402818883535e-08
+garbage_bag,Garbage bag,water_share,Water share,surface,-0.05957614867227655,0.10632198171217191,736,0.1343014505837961
+garbage_bag,Garbage bag,building_share,Building share,surface,0.4129502252556172,1.1232552867864346e-31,736,1.3479063441437215e-30
+garbage_bag,Garbage bag,road_all_length_m_per_km2,Road length density,surface,-0.05222564000285088,0.15695010716346944,736,0.17937155104396507
+cardboard,Cardboard,green_share,Green share,surface,-0.210937655741955,7.559243583678176e-09,736,2.591740657261089e-08
+cardboard,Cardboard,water_share,Water share,surface,-0.11915545642371932,0.001200939225879687,736,0.002058752958650892
+cardboard,Cardboard,building_share,Building share,surface,0.416618139712849,2.890276633827133e-32,736,6.93666392118512e-31
+cardboard,Cardboard,road_all_length_m_per_km2,Road length density,surface,-0.047738912070013954,0.19578270210233653,736,0.2135811295661853
+bulk_waste,Bulky waste,green_share,Green share,surface,0.011241933192498506,0.7607643303299323,736,0.7607643303299323
+bulk_waste,Bulky waste,water_share,Water share,surface,-0.016183755350259874,0.6611422082835392,736,0.6898875216871713
+bulk_waste,Bulky waste,building_share,Building share,surface,0.11011274112286766,0.0027778618727960194,736,0.004444578996473631
+bulk_waste,Bulky waste,road_all_length_m_per_km2,Road length density,surface,-0.12338802083083142,0.0007948841423425062,736,0.0014674784166323193
+other,Other,green_share,Green share,surface,-0.09984800057900806,0.006708435193173559,736,0.010062652789760339
+other,Other,water_share,Water share,surface,0.053722722129092855,0.14538287402395614,736,0.17445944882874737
+other,Other,building_share,Building share,surface,0.16872395623768047,4.172038053783004e-06,736,1.0012891329079209e-05
+other,Other,road_all_length_m_per_km2,Road length density,surface,-0.07345199319953226,0.04637029066603541,736,0.06546393976381469

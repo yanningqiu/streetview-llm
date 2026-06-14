@@ -1,0 +1,5 @@
+Model,Batch input $/1M,Batch output $/1M,Cost / image ($),Estimated cost ($),Midpoint estimated cost ($)
+GPT-5.2,0.875,7.000,0.00521-0.00583,"1,899-2,125","2,012"
+GPT-5-mini,0.125,1.000,0.00074-0.00083,271-304,287
+Gemini-3-Pro,1.000,6.000,0.00485-0.00542,"1,769-1,977","1,873"
+Gemini-3-Flash,0.250,1.500,0.00121-0.00136,442-494,468

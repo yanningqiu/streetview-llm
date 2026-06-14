@@ -1,0 +1,43 @@
+outcome_slug,outcome_label,predictor,predictor_label,predictor_group,spearman_rho,p_value,n,q_value_bh
+total,Total waste,poi_food_drink_nightlife_density_per_km2,Food / Drink POI density,function_indicator,0.46868139048308965,1.835338418026838e-41,736,3.85421067785636e-40
+total,Total waste,poi_retail_density_per_km2,Retail POI density,function_indicator,0.44135110215144036,1.9510039220848693e-36,736,1.6388432945512903e-35
+total,Total waste,poi_culture_tourism_density_per_km2,Culture / Tourism POI density,function_indicator,0.11461167913348125,0.001843694726285829,736,0.003687389452571658
+total,Total waste,poi_lodging_density_per_km2,Lodging POI density,function_indicator,0.19552077845137264,8.941436280991506e-08,736,2.503602158677622e-07
+total,Total waste,poi_green_leisure_density_per_km2,Green / Leisure POI density,function_indicator,-0.08772284713797715,0.017293550711615632,736,0.02594032606742345
+total,Total waste,poi_public_service_density_per_km2,Public-service POI density,function_indicator,0.10593570442704751,0.004012486258843374,736,0.007327148820496595
+total,Total waste,bag_vbo_density_woonfunctie_per_km2,BAG residential density,function_indicator,0.26306724568876977,4.0814426038640354e-13,736,1.5583689942026316e-12
+litter,Litter,poi_food_drink_nightlife_density_per_km2,Food / Drink POI density,function_indicator,0.5267909973264775,8.656512002851327e-54,736,3.635735041197558e-52
+litter,Litter,poi_retail_density_per_km2,Retail POI density,function_indicator,0.46147669713439105,4.298505483893835e-40,736,6.01790767745137e-39
+litter,Litter,poi_culture_tourism_density_per_km2,Culture / Tourism POI density,function_indicator,0.158101900651722,1.639675567748281e-05,736,4.0509631673781066e-05
+litter,Litter,poi_lodging_density_per_km2,Lodging POI density,function_indicator,0.2005187269044281,4.099571205530838e-08,736,1.2298713616592516e-07
+litter,Litter,poi_green_leisure_density_per_km2,Green / Leisure POI density,function_indicator,-0.10142233627610604,0.005888138515678016,736,0.010304242402436528
+litter,Litter,poi_public_service_density_per_km2,Public-service POI density,function_indicator,0.09926898651810538,0.007035011213134425,736,0.011818818838065834
+litter,Litter,bag_vbo_density_woonfunctie_per_km2,BAG residential density,function_indicator,0.06313651718677599,0.0869616718028135,736,0.11413719424119273
+garbage_bag,Garbage bag,poi_food_drink_nightlife_density_per_km2,Food / Drink POI density,function_indicator,0.3239956802734837,1.8938160567110409e-19,736,7.954027438186373e-19
+garbage_bag,Garbage bag,poi_retail_density_per_km2,Retail POI density,function_indicator,0.3558508416519018,2.155236511877279e-23,736,1.0057770388760635e-22
+garbage_bag,Garbage bag,poi_culture_tourism_density_per_km2,Culture / Tourism POI density,function_indicator,0.108888245753647,0.0030980079692685117,736,0.005914378850421704
+garbage_bag,Garbage bag,poi_lodging_density_per_km2,Lodging POI density,function_indicator,0.18940221430202603,2.2603249087388791e-07,736,5.933352885439558e-07
+garbage_bag,Garbage bag,poi_green_leisure_density_per_km2,Green / Leisure POI density,function_indicator,-0.03262992059436124,0.3767187100007303,736,0.4276266437846128
+garbage_bag,Garbage bag,poi_public_service_density_per_km2,Public-service POI density,function_indicator,0.06694461400748104,0.06950678204756394,736,0.09730949486658952
+garbage_bag,Garbage bag,bag_vbo_density_woonfunctie_per_km2,BAG residential density,function_indicator,0.44313576498618107,9.457282015176805e-37,736,9.930146115935646e-36
+cardboard,Cardboard,poi_food_drink_nightlife_density_per_km2,Food / Drink POI density,function_indicator,0.3651756982304708,1.2323562280624183e-24,736,6.4698701973276965e-24
+cardboard,Cardboard,poi_retail_density_per_km2,Retail POI density,function_indicator,0.3789715633893321,1.4983107693427636e-26,736,8.989864616056582e-26
+cardboard,Cardboard,poi_culture_tourism_density_per_km2,Culture / Tourism POI density,function_indicator,0.08991305588601203,0.014684096064026046,736,0.02284192721070718
+cardboard,Cardboard,poi_lodging_density_per_km2,Lodging POI density,function_indicator,0.15466558018367765,2.5063876473973484e-05,736,5.8482378439271463e-05
+cardboard,Cardboard,poi_green_leisure_density_per_km2,Green / Leisure POI density,function_indicator,-0.048595470288671,0.18787236826297316,736,0.23911028688014765
+cardboard,Cardboard,poi_public_service_density_per_km2,Public-service POI density,function_indicator,0.09806118034786636,0.007762478486989951,736,0.012539388325137612
+cardboard,Cardboard,bag_vbo_density_woonfunctie_per_km2,BAG residential density,function_indicator,0.40953828867393866,3.911579001198686e-31,736,2.7381053008390803e-30
+bulk_waste,Bulky waste,poi_food_drink_nightlife_density_per_km2,Food / Drink POI density,function_indicator,0.022974523234502837,0.533740717744922,736,0.5604277536321681
+bulk_waste,Bulky waste,poi_retail_density_per_km2,Retail POI density,function_indicator,0.03868038848195563,0.2946472579611465,736,0.3535767095533758
+bulk_waste,Bulky waste,poi_culture_tourism_density_per_km2,Culture / Tourism POI density,function_indicator,-0.026618937384979946,0.4708762944312527,736,0.5070975478490414
+bulk_waste,Bulky waste,poi_lodging_density_per_km2,Lodging POI density,function_indicator,0.009097882637743583,0.8053687749140775,736,0.8053687749140775
+bulk_waste,Bulky waste,poi_green_leisure_density_per_km2,Green / Leisure POI density,function_indicator,0.03680224448801745,0.31873508130367595,736,0.37185759485428865
+bulk_waste,Bulky waste,poi_public_service_density_per_km2,Public-service POI density,function_indicator,0.011201195275987449,0.761604993341746,736,0.7801807248866667
+bulk_waste,Bulky waste,bag_vbo_density_woonfunctie_per_km2,BAG residential density,function_indicator,0.2114950453255641,6.888302954059215e-09,736,2.225451723619131e-08
+other,Other,poi_food_drink_nightlife_density_per_km2,Food / Drink POI density,function_indicator,0.12554093662691673,0.0006411883365371085,736,0.001346495506727928
+other,Other,poi_retail_density_per_km2,Retail POI density,function_indicator,0.14418066453467965,8.658474063221017e-05,736,0.0001913978477133067
+other,Other,poi_culture_tourism_density_per_km2,Culture / Tourism POI density,function_indicator,0.04020939975904318,0.2759598311404219,736,0.3408915561146388
+other,Other,poi_lodging_density_per_km2,Lodging POI density,function_indicator,0.0299950179980494,0.41647946371438493,736,0.46031940726326753
+other,Other,poi_green_leisure_density_per_km2,Green / Leisure POI density,function_indicator,-0.06470474777146756,0.07938755092976797,736,0.10755732706613724
+other,Other,poi_public_service_density_per_km2,Public-service POI density,function_indicator,0.07011779157644996,0.05725547919247877,736,0.0829217284856589
+other,Other,bag_vbo_density_woonfunctie_per_km2,BAG residential density,function_indicator,0.2516325726821732,4.305401972295831e-12,736,1.506890690303541e-11

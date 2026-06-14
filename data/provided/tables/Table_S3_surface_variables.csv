@@ -1,0 +1,5 @@
+Variable,Source,Selection rules
+Green share,OSM polygon,"landuse in {grass, village_green, allotments, recreation_ground, meadow, forest}; leisure in {park, garden, playground, sports_centre, pitch, nature_reserve, recreation_ground, golf_course}; natural in {wood, grassland, scrub, heath}; water-, marina-, and building-tagged features excluded"
+Water share,OSM polygon + OSM network,"water=*; natural=water; landuse in {basin, reservoir}; waterway in {canal, river, stream, ditch, riverbank}; linear waterways buffered by 12 m before grid intersection"
+Building share,OSM polygon,building=* polygons retained; building=no and building:part excluded; dissolved before intersecting with the shared 100 m grid
+Road length density,Street-network edge layer,deduplicated Amsterdam Centrum all-road network edges clipped to each 100 m cell and summarized as meters per km2

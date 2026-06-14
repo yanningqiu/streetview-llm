@@ -1,0 +1,13 @@
+category,state,cells_ge_1,cells_ge_4,cells_ge_6,max_years
+total,hotspot,294,41,3,6
+total,coldspot,368,50,7,6
+litter,hotspot,251,35,4,7
+litter,coldspot,371,38,1,6
+garbage_bag,hotspot,315,30,0,5
+garbage_bag,coldspot,363,56,2,7
+cardboard,hotspot,294,23,0,5
+cardboard,coldspot,370,14,0,5
+bulk_waste,hotspot,187,19,6,7
+bulk_waste,coldspot,281,19,0,5
+other,hotspot,191,4,0,5
+other,coldspot,364,9,1,6

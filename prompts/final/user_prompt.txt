@@ -1,0 +1,20 @@
+Task: Decide whether the image contains any urban waste and, if so, describe each item.
+
+Instructions:
+- Output a single object with:
+  - "has_waste": true or false.
+  - "detections": array of detection objects (empty when has_waste == false).
+- Each detection must include ONLY:
+  - "category": cardboard / garbage bag / litter / bulky waste / other.
+  - "box": {"x_min","y_min","x_max","y_max"} as integer pixel coordinates for a 640x640 image.
+  - "confidence": number between 0 and 100.
+- Coordinates use the top-left origin (0,0). Use values within [0, 640] and ensure x_min < x_max, y_min < y_max.
+- Set has_waste=false and detections=[] when no waste is visible.
+- When has_waste=true, provide one detection per distinct item; boxes must cover the full object with a slight margin and stay within bounds.
+
+Category guide:
+- cardboard: boxes, flattened cardboard, packaging.
+- garbage bag: tied or loose trash bags (even if torn).
+- litter: small scattered trash (cups, cans, bottles, wrappers, etc.).
+- bulky waste: large discarded items (furniture, mattresses, appliances, debris piles, construction wastes).
+- other: waste that does not fit the above categories but is clearly trash.

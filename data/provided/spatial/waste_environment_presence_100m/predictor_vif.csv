@@ -1,0 +1,23 @@
+model_name,model_label,predictor,predictor_label,predictor_group,vif
+surface_only,Surface only,green_share,Green share,surface,1.394887051478503
+surface_only,Surface only,water_share,Water share,surface,2.182900769565138
+surface_only,Surface only,building_share,Building share,surface,2.302936912347503
+surface_only,Surface only,road_all_length_m_per_km2,Road length density,surface,1.2776055406871114
+function_indicators_only,Function indicators only,poi_food_drink_nightlife_density_per_km2,Food / Drink POI density,function_indicator,1.8974463431148045
+function_indicators_only,Function indicators only,poi_retail_density_per_km2,Retail POI density,function_indicator,1.873225490001442
+function_indicators_only,Function indicators only,poi_culture_tourism_density_per_km2,Culture / Tourism POI density,function_indicator,1.1084114807856378
+function_indicators_only,Function indicators only,poi_lodging_density_per_km2,Lodging POI density,function_indicator,1.1294741817604228
+function_indicators_only,Function indicators only,poi_green_leisure_density_per_km2,Green / Leisure POI density,function_indicator,1.0488529294882656
+function_indicators_only,Function indicators only,poi_public_service_density_per_km2,Public-service POI density,function_indicator,1.0250928596850208
+function_indicators_only,Function indicators only,bag_vbo_density_woonfunctie_per_km2,BAG residential density,function_indicator,1.1052660980029891
+surface_plus_function_indicators,Surface + function indicators,green_share,Green share,surface,1.6821396165815163
+surface_plus_function_indicators,Surface + function indicators,water_share,Water share,surface,2.3104584876628023
+surface_plus_function_indicators,Surface + function indicators,building_share,Building share,surface,2.8454763596524484
+surface_plus_function_indicators,Surface + function indicators,road_all_length_m_per_km2,Road length density,surface,1.4777752063797294
+surface_plus_function_indicators,Surface + function indicators,poi_food_drink_nightlife_density_per_km2,Food / Drink POI density,function_indicator,2.004097808929877
+surface_plus_function_indicators,Surface + function indicators,poi_retail_density_per_km2,Retail POI density,function_indicator,1.9961356908246564
+surface_plus_function_indicators,Surface + function indicators,poi_culture_tourism_density_per_km2,Culture / Tourism POI density,function_indicator,1.108961003982838
+surface_plus_function_indicators,Surface + function indicators,poi_lodging_density_per_km2,Lodging POI density,function_indicator,1.1515545239515779
+surface_plus_function_indicators,Surface + function indicators,poi_green_leisure_density_per_km2,Green / Leisure POI density,function_indicator,1.3617074581497166
+surface_plus_function_indicators,Surface + function indicators,poi_public_service_density_per_km2,Public-service POI density,function_indicator,1.0338742044762461
+surface_plus_function_indicators,Surface + function indicators,bag_vbo_density_woonfunctie_per_km2,BAG residential density,function_indicator,1.35323295457601

@@ -1,0 +1,15 @@
+check,metric,value,notes
+raw_share_max,green_area_m2,0.7306434951049728,Pre-clip value for green_share.
+cells_raw_share_gt_1,green_area_m2,0.0,Cells where green_area_m2 exceeds cell area before clipping.
+raw_share_max,water_area_m2,1.0000000000000002,Pre-clip value for water_share.
+cells_raw_share_gt_1,water_area_m2,0.0,Cells where water_area_m2 exceeds cell area before clipping.
+raw_share_max,building_area_m2,1.0,Pre-clip value for building_share.
+cells_raw_share_gt_1,building_area_m2,0.0,Cells where building_area_m2 exceeds cell area before clipping.
+raw_share_max,road_all_area_m2,0.5446303857216395,Pre-clip value for road_all_area_share.
+cells_raw_share_gt_1,road_all_area_m2,0.0,Cells where road_all_area_m2 exceeds cell area before clipping.
+raw_share_max,road_drive_area_m2,0.48719141779900854,Pre-clip value for road_drive_area_share.
+cells_raw_share_gt_1,road_drive_area_m2,0.0,Cells where road_drive_area_m2 exceeds cell area before clipping.
+aggregate_all_ge_drive,road_length,1.0,Aggregate check for road_all_length_m >= road_drive_length_m.
+cellwise_all_lt_drive_count,road_length,2.0,Cells where road_all_length_m is smaller than road_drive_length_m.
+aggregate_all_ge_drive,road_area,1.0,Aggregate check for road_all_area_m2 >= road_drive_area_m2.
+cellwise_all_lt_drive_count,road_area,19.0,Cells where road_all_area_m2 is smaller than road_drive_area_m2.

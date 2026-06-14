@@ -1,0 +1,21 @@
+Model,Category,F1,Accuracy,TP,TN,FP,FN
+Gemini-3-Flash,Cardboard,0.636,0.988,21,1955,21,3
+Gemini-3-Flash,Garbage bags,0.642,0.971,53,1888,54,5
+Gemini-3-Flash,Litter,0.480,0.869,121,1617,169,93
+Gemini-3-Flash,Bulky waste,0.415,0.969,22,1916,52,10
+Gemini-3-Flash,Other waste,0.100,0.982,2,1962,20,16
+Gemini-3-Pro,Cardboard,0.776,0.994,19,1969,6,5
+Gemini-3-Pro,Garbage bags,0.781,0.986,50,1921,20,8
+Gemini-3-Pro,Litter,0.317,0.901,46,1755,30,168
+Gemini-3-Pro,Bulky waste,0.433,0.983,13,1952,15,19
+Gemini-3-Pro,Other waste,0.345,0.990,5,1975,6,13
+GPT-5-mini,Cardboard,0.453,0.980,17,1942,34,7
+GPT-5-mini,Garbage bags,0.551,0.959,51,1866,76,7
+GPT-5-mini,Litter,0.549,0.904,117,1691,95,97
+GPT-5-mini,Bulky waste,0.433,0.966,26,1906,62,6
+GPT-5-mini,Other waste,0.233,0.984,5,1962,20,13
+GPT-5.2,Cardboard,0.677,0.990,21,1959,17,3
+GPT-5.2,Garbage bags,0.617,0.975,41,1908,34,17
+GPT-5.2,Litter,0.474,0.889,100,1678,108,114
+GPT-5.2,Bulky waste,0.488,0.979,20,1938,30,12
+GPT-5.2,Other waste,0.085,0.979,2,1955,27,16

@@ -1,0 +1,8 @@
+Variable,Source,Selection rules
+Food / Drink,OSM POI,"amenity in {restaurant, cafe, bar, pub, fast_food, food_court, biergarten}; POIs counted per cell and converted to density before log(1 + x) transform and z-standardization"
+Retail,OSM POI,shop=* or amenity=marketplace; POIs counted per cell and converted to density before log(1 + x) transform and z-standardization
+Culture / Tourism,OSM POI,"tourism in {museum, gallery, attraction} or amenity in {arts_centre, theatre, cinema, archive}; POIs counted per cell and converted to density before log(1 + x) transform and z-standardization"
+Lodging,OSM POI,"tourism in {hotel, hostel, guest_house}; POIs counted per cell and converted to density before log(1 + x) transform and z-standardization"
+Green / Leisure,OSM POI,"leisure in {park, garden, playground, sports_centre, pitch, marina, nature_reserve, recreation_ground}; POIs counted per cell and converted to density"
+Public service,OSM POI,"amenity in {school, college, university, library, hospital, clinic, police, fire_station, post_office, embassy, community_centre}; POIs counted per cell and converted to density before log(1 + x) transform and z-standardization"
+Residential intensity,BAG data,verblijfsobject records with gebruiksdoel containing woonfunctie; counts per cell converted to density before log(1 + x) transform and z-standardization

@@ -1,0 +1,78 @@
+{
+  "name": "urban_waste_detection_final",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "has_waste": {
+        "type": "boolean"
+      },
+      "detections": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "cardboard",
+                "garbage bag",
+                "litter",
+                "bulky waste",
+                "other"
+              ]
+            },
+            "box": {
+              "type": "object",
+              "properties": {
+                "x_min": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 640
+                },
+                "y_min": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 640
+                },
+                "x_max": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 640
+                },
+                "y_max": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 640
+                }
+              },
+              "required": [
+                "x_min",
+                "y_min",
+                "x_max",
+                "y_max"
+              ],
+              "additionalProperties": false
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "category",
+            "box",
+            "confidence"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "has_waste",
+      "detections"
+    ],
+    "additionalProperties": false
+  }
+}

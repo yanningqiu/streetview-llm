@@ -1,0 +1,36 @@
+name: streetview-waste-repro
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - geopandas
+  - osmnx
+  - pandas
+  - numpy
+  - scipy
+  - scikit-learn
+  - statsmodels
+  - matplotlib
+  - seaborn
+  - pillow
+  - opencv
+  - requests
+  - tqdm
+  - pyyaml
+  - pyogrio
+  - shapely
+  - pyproj
+  - fiona
+  - libpysal
+  - esda
+  - xyzservices
+  - openpyxl
+  - pip
+  - pip:
+      - google-genai
+      - openai
+      - google-cloud-storage
+      - pydantic
+      - streetview
+      - zensvi
+
