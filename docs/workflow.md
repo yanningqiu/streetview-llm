@@ -1,6 +1,6 @@
 # Workflow
 
-The default reproducibility workflow is `provided` mode. It uses the packaged final prompt, validation records, full-city Gemini detections, OSM/BAG-derived 100 m products, packaged 100 m analysis frame, and manuscript-ready figure/table assets.
+The default reproducibility workflow is `provided` mode. It uses the packaged final prompt, validation records, full-city Gemini detections, OSM/BAG-derived 100 m products, and packaged 100 m analysis frame to regenerate validation, association, and figure/table outputs. Exact manuscript-ready figure/table assets are retained separately as reference files.
 
 For a complete command-by-command usage guide, see `docs/step_by_step_usage.md`.
 
@@ -17,7 +17,7 @@ This mode:
 2. Validates the packaged 100 m grid as a projected metric square grid.
 3. Recomputes validation metrics from the human annotation JSON and final AI detection JSONL.
 4. Reruns standalone 100 m association summaries from `data/provided/spatial/waste_environment_*_100m/analysis_frame.csv`.
-5. Copies final manuscript figures and tables into `outputs/figures/`.
+5. Generates reproducibility figures and tables under `outputs/figures/generated/`.
 
 Use `python run_all.py --mode provided --smoke` for a faster integrity check that skips step 4.
 
@@ -101,6 +101,14 @@ python scripts/07_grid_100m_analysis.py --outcome count
 
 The script validates the metric grid before running.
 
-## Optional Manuscript Figure Rebuild
+## Figure And Table Outputs
 
-`scripts/08_build_figures.py --copy-provided` is standalone and copies the packaged final assets. The optional `--rebuild` flag calls the manuscript asset-generation scripts in the original development repository and is not required for the standalone submission attachment.
+`scripts/08_build_figures.py` is standalone and generates figures/tables from the packaged validation metrics, full-city detections, 100 m grid products, Spearman summaries, and spatial model coefficients.
+
+The exact final manuscript PNG/PDF/table assets are packaged under `data/provided/figures/` and `data/provided/tables/` as reference outputs. To copy those reference assets for comparison, run:
+
+```bash
+python scripts/08_build_figures.py --copy-provided --no-generate
+```
+
+The optional `--rebuild` flag calls manuscript asset-generation scripts in the original development repository and is not required for the standalone submission attachment.

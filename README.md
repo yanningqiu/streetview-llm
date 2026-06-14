@@ -4,7 +4,7 @@ This folder contains the standalone submission-oriented workflow for the Amsterd
 
 Raw street-view imagery is not redistributed. The package provides code for metadata download, optional image download/cropping, detection, validation, OSM/BAG acquisition, 100 m grid analysis, and manuscript figure/table reproduction. It also ships the key provided results needed to run the default workflow without the raw images.
 
-The recommended reproducibility path uses only files inside this folder. It validates the packaged inputs, recomputes validation metrics, reruns the 100 m association summaries from the packaged analysis frame, and copies the final figures/tables. Fresh external downloads and LLM calls are optional.
+The recommended reproducibility path uses only files inside this folder. It validates the packaged inputs, recomputes validation metrics, reruns the 100 m association summaries from the packaged analysis frame, and regenerates manuscript-supporting figures/tables from the packaged data. Fresh external downloads and LLM calls are optional.
 
 ## Quick Start
 
@@ -17,7 +17,7 @@ python scripts/00_check_inputs.py --strict
 python run_all.py --mode provided
 ```
 
-The provided workflow validates required inputs, recomputes validation metrics from the provided human annotations and final AI detections, reruns the standalone 100 m association summaries, and copies the final manuscript figure/table assets into `outputs/figures/`.
+The provided workflow validates required inputs, recomputes validation metrics from the provided human annotations and final AI detections, reruns the standalone 100 m association summaries, and generates reproducibility figures/tables under `outputs/figures/generated/`.
 
 For a faster integrity check that skips the association step:
 
@@ -56,7 +56,13 @@ python scripts/05_detect.py --image-dir /path/to/crops --prompt-dir prompts/fina
 python scripts/06_validate.py
 python scripts/07_grid_100m_analysis.py --outcome presence
 python scripts/07_grid_100m_analysis.py --outcome count
-python scripts/08_build_figures.py --copy-provided
+python scripts/08_build_figures.py
+```
+
+Packaged final manuscript PNG/PDF/table assets are also included as reference outputs. To copy those exact manuscript assets into `outputs/figures/reference_assets/`, run:
+
+```bash
+python scripts/08_build_figures.py --copy-provided --no-generate
 ```
 
 `scripts/05_detect.py` uses `prompts/final` by default. The package exposes only this final prompt.

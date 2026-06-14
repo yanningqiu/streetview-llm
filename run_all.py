@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     run_script("06_validate.py")
     if not args.smoke:
         run_script("07_grid_100m_analysis.py", "--outcome", "presence")
-    run_script("08_build_figures.py", "--copy-provided")
+    run_script("08_build_figures.py")
     return 0
 
 

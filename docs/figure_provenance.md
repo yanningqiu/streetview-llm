@@ -1,16 +1,33 @@
 # Figure Provenance
 
-Final manuscript-ready figures and tables are packaged under:
+The standalone package has two figure/table paths:
+
+1. data-driven reproducibility figures generated from the packaged validation, detection, and 100 m spatial products;
+2. exact final manuscript PNG/PDF/table assets retained as reference outputs.
+
+Generate the data-driven reproducibility figures with:
+
+```bash
+python scripts/08_build_figures.py
+```
+
+Generated outputs are written under:
+
+```text
+outputs/figures/generated/
+```
+
+Exact final manuscript-ready reference figures and tables are packaged under:
 
 ```text
 data/provided/figures/
 data/provided/tables/
 ```
 
-`scripts/08_build_figures.py --copy-provided` copies those packaged assets into:
+`scripts/08_build_figures.py --copy-provided --no-generate` copies those packaged reference assets into:
 
 ```text
-outputs/figures/
+outputs/figures/reference_assets/
 ```
 
 The package includes:
@@ -30,7 +47,9 @@ Map outputs follow the manuscript black-frame convention:
 - DMS longitude/latitude coordinate labels
 - at most 3 coordinate ticks and coordinate grid where supported
 
-Fresh figure rebuilding is available with:
+The generated offline 100 m map validates the metric grid and uses the manuscript black-frame coordinate style, but it does not request remote basemap tiles so that the default package run stays network-free. The packaged final manuscript reference maps are the carto-positron black-frame versions.
+
+Fresh parent-repository manuscript asset rebuilding is available with:
 
 ```bash
 python scripts/08_build_figures.py --rebuild

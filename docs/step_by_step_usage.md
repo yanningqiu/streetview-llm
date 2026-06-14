@@ -2,7 +2,7 @@
 
 This guide assumes you are using the submission reproducibility package in `reproducibility_package/`. The package is scoped to the final Amsterdam Centrum 100 m grid workflow. It does not require, rebuild, or document the older 50 m, hexbin, or cross-scale branches.
 
-Raw street-view images are not redistributed. The default workflow uses the packaged validation labels, final AI detections, full-city Gemini detections, OSM/BAG summaries, 100 m spatial products, and final figure/table assets.
+Raw street-view images are not redistributed. The default workflow uses the packaged validation labels, final AI detections, full-city Gemini detections, OSM/BAG summaries, and 100 m spatial products to recompute validation, association, and figure/table outputs. Final manuscript PNG/PDF assets are included separately as reference assets.
 
 ## 1. Start From The Package Directory
 
@@ -51,14 +51,14 @@ This workflow:
 - recomputes validation metrics from the packaged human annotation and final Gemini validation detections;
 - validates the 100 m grid;
 - reruns standalone 100 m association summaries from the packaged `analysis_frame.csv`;
-- copies packaged final manuscript figures and tables to `outputs/figures/`.
+- generates reproducibility figures and tables from the packaged validation, detection, and 100 m spatial products.
 
 Expected outputs:
 
 ```text
 outputs/validation/metrics.csv
 outputs/analysis/grid_100m_presence/
-outputs/figures/
+outputs/figures/generated/
 ```
 
 For a faster integrity check that skips the association step:
@@ -88,15 +88,22 @@ Output:
 outputs/validation/metrics.csv
 ```
 
-## 6. Copy Final Figures And Tables
+## 6. Generate Figures And Tables From Packaged Data
 
-To copy the final manuscript assets into the output folder:
+To generate reproducibility figures and intermediate tables from the packaged validation, full-city detection, and 100 m analysis products:
 
 ```bash
-python scripts/08_build_figures.py --copy-provided
+python scripts/08_build_figures.py
 ```
 
-The packaged final assets are stored under:
+Generated outputs are written to:
+
+```text
+outputs/figures/generated/maintext/
+outputs/figures/generated/tables/
+```
+
+The generated figures are not a pixel-level recreation of the final Word-layout manuscript panels. They are data-driven audit figures produced from the packaged data. The exact final manuscript PNG/PDF/table assets are retained as reference files under:
 
 ```text
 data/provided/figures/maintext/
@@ -104,10 +111,16 @@ data/provided/figures/supplementary/
 data/provided/tables/
 ```
 
-The copied outputs are written to:
+To copy those reference assets into the output folder for comparison:
+
+```bash
+python scripts/08_build_figures.py --copy-provided --no-generate
+```
+
+Reference copies are written to:
 
 ```text
-outputs/figures/
+outputs/figures/reference_assets/
 ```
 
 ## 7. Run The Package-Only 20-Panorama Smoke Test
@@ -261,7 +274,7 @@ outputs/analysis/grid_100m_presence/
 outputs/analysis/grid_100m_count/
 ```
 
-The standalone script recomputes Spearman association tables from the packaged analysis frame and copies the provided model/heatmap outputs for provenance.
+The standalone script recomputes Spearman association tables from the packaged analysis frame and carries through the retained model/heatmap outputs for provenance.
 
 ## 12. Fresh OSM, BAG, And Metadata Acquisition
 
@@ -280,7 +293,7 @@ python scripts/03_get_bag.py
 python scripts/04_download_streetview.py --metadata-only
 python scripts/06_validate.py
 python scripts/07_grid_100m_analysis.py --outcome presence
-python scripts/08_build_figures.py --copy-provided
+python scripts/08_build_figures.py
 ```
 
 Fresh image download and crop generation are opt-in because raw panoramas are large:
@@ -296,7 +309,7 @@ The acquisition scripts are standalone and use external services directly:
 - `03_get_bag.py` queries the PDOK BAG OGC API and summarizes `woonfunctie` density to `cell_id`.
 - `04_download_streetview.py` fetches Amsterdam panorama metadata and optionally downloads/crops a small image set.
 
-The optional figure `--rebuild` path in `scripts/08_build_figures.py` still requires the original development repository's manuscript asset-generation scripts. The default `--copy-provided` path is standalone.
+The optional figure `--rebuild` path in `scripts/08_build_figures.py` still requires the original development repository's manuscript asset-generation scripts. The default generation path is standalone and uses only packaged data. Use `--copy-provided --no-generate` only when you want to copy the exact final manuscript reference assets for side-by-side comparison.
 
 ## 13. Refresh The Manifest And Checksums
 
