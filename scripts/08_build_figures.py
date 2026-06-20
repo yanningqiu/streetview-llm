@@ -102,8 +102,6 @@ def _normalize_prompt_label_csv(path: Path) -> None:
 
 def _copy_reference_assets(paths, output_dir: Path) -> None:
     sources = {
-        paths.provided_data / "figures/maintext": output_dir / "reference_assets/maintext",
-        paths.provided_data / "figures/supplementary": output_dir / "reference_assets/supplementary",
         paths.provided_data / "tables": output_dir / "reference_assets/tables",
     }
     copied_count = 0
@@ -117,7 +115,7 @@ def _copy_reference_assets(paths, output_dir: Path) -> None:
                 shutil.copy2(path, copied)
                 _normalize_prompt_label_csv(copied)
                 copied_count += 1
-    print(f"Copied packaged manuscript reference assets: {copied_count}")
+    print(f"Copied packaged manuscript table assets: {copied_count}")
 
 
 def _validation_category_table(paths, tables_dir: Path) -> pd.DataFrame:
@@ -404,7 +402,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--copy-provided",
         action="store_true",
-        help="Also copy the packaged final manuscript PNG/PDF/table assets into outputs/figures/reference_assets/.",
+        help="Also copy the packaged final manuscript table assets into outputs/figures/reference_assets/.",
     )
     parser.add_argument(
         "--no-generate",

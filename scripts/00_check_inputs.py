@@ -17,8 +17,15 @@ def _build_checks(paths):
         FileCheck(paths.prompt_dir / "schema.json", "final response schema"),
         FileCheck(paths.package_grid_100m, "provided canonical 100m grid"),
         FileCheck(paths.provided_data / "spatial/osm_raw/osm_tag_class_mapping_active.csv", "OSM tag mapping"),
+        FileCheck(paths.provided_data / "panorama/sample_panorama_metadata_100.csv", "sample panorama metadata"),
         FileCheck(paths.surface_metrics_100m_gpkg, "provided 100m surface metrics"),
         FileCheck(paths.bag_verblijfsobject_gpkg, "provided BAG verblijfsobject data"),
+        FileCheck(paths.provided_data / "yolo/split_ids.csv", "YOLO26 split IDs"),
+        FileCheck(paths.provided_data / "yolo/training_config.yml", "YOLO26 training config"),
+        FileCheck(paths.provided_data / "yolo/yolo26n_baseline_results.csv", "YOLO26 held-out result table"),
+        FileCheck(paths.provided_data / "spatial/hotspots_grid_100m/overall/total_presence/hotspot_results.csv", "provided total-presence hotspot table"),
+        FileCheck(paths.provided_data / "tables/Table_S5_api_cost_estimates.csv", "Supplementary Table S5 API costs"),
+        FileCheck(paths.provided_data / "tables/Table_S6_yolo26n_baseline.csv", "Supplementary Table S6 YOLO baseline"),
         FileCheck(
             paths.provided_data / "validation/human_annotation/project-4-at-2026-01-11-23-18-7f2e3460.json",
             "human validation annotations",
@@ -27,9 +34,6 @@ def _build_checks(paths):
             paths.provided_data / "validation/ai_detection/gemini_final/combined/streetview_waste_labels.jsonl",
             "final validation AI detections",
         ),
-        FileCheck(paths.provided_data / "figures/maintext/Figure_1.png", "provided manuscript Figure 1"),
-        FileCheck(paths.provided_data / "figures/maintext/Figure_5.png", "provided manuscript Figure 5"),
-        FileCheck(paths.provided_data / "figures/maintext/Figure_8.png", "provided manuscript Figure 8"),
     ]
     checks.extend(FileCheck(path, f"full-city detection {path.parent.parent.name}/{path.parent.name}") for path in iter_final_detection_files(paths.full_city_detection_root))
     return checks

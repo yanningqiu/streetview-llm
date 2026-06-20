@@ -1,0 +1,5 @@
+split,images,positive_images,negative_images,boxes_total,cardboard_boxes,garbage_bag_boxes,litter_boxes,bulk_waste_boxes,other_boxes
+train,1400,216,1184,463,35,110,272,30,16
+val,300,47,253,94,9,17,55,10,3
+test,300,46,254,80,5,14,53,5,3
+all,2000,309,1691,637,49,141,380,45,22

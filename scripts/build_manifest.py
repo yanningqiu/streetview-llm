@@ -55,8 +55,8 @@ def _source_hint(path: Path) -> str:
         return "100m OSM-derived physical surface metrics"
     if "/spatial/waste_environment_" in text:
         return "100m waste-environment association workflow"
-    if "/figures/" in text or "/tables/" in text:
-        return "final manuscript asset workflow"
+    if "/tables/" in text:
+        return "final manuscript supplementary table workflow"
     if "/prompts/final/" in text:
         return "final prompt package"
     return "provided reproducibility file"

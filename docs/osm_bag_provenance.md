@@ -43,4 +43,12 @@ All OSM, BAG, surface, and detection-derived indicators are summarized to:
 data/provided/spatial/grid_100m/grid_landuse_zones.gpkg
 ```
 
+The package-local audit rebuild for model-ready urban factors is:
+
+```bash
+python scripts/12_build_urban_factors.py
+```
+
+It joins the packaged OSM/grid attributes, physical surface metrics, and BAG residential summaries by `cell_id`, recomputes POI densities, `log1p` transforms, standardized predictor columns, and writes a comparison against the packaged `analysis_frame.csv`.
+
 The grid is validated as a projected metric square grid before 100 m analysis is exported.

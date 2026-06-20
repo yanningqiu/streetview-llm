@@ -19,6 +19,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run the reproducibility workflow.")
     parser.add_argument("--mode", choices=["provided", "full"], default="provided")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--include-spatial", action="store_true", help="Also refit the spatially adjusted MESF presence models.")
+    parser.add_argument("--hotspot-permutations", type=int, default=199)
     args = parser.parse_args(argv)
 
     run_script("00_check_inputs.py", "--strict")
@@ -30,6 +32,17 @@ def main(argv: list[str] | None = None) -> int:
     run_script("06_validate.py")
     if not args.smoke:
         run_script("07_grid_100m_analysis.py", "--outcome", "presence")
+        run_script("07_grid_100m_analysis.py", "--outcome", "count")
+        run_script("12_build_urban_factors.py")
+        run_script(
+            "13_hotspot_analysis_100m.py",
+            "--value-mode",
+            "presence",
+            "--permutations",
+            str(max(0, int(args.hotspot_permutations))),
+        )
+        if args.include_spatial:
+            run_script("14_spatial_presence_model.py")
     run_script("08_build_figures.py")
     return 0
 

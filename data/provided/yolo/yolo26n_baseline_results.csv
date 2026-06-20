@@ -1,0 +1,4 @@
+Category,F1,Accuracy,Count MAE
+Total,0.351,0.840,0.283
+Litter,0.400,0.880,0.200
+Garbage bag,0.222,0.977,0.047

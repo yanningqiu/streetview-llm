@@ -1,5 +1,15 @@
 outputs/
 data/cache/
+configs/
+.env
+.env.*
+*.env
+*api_keys*
+*credentials*
+*credential*
+*service-account*
+*.pem
+*.p12
 __pycache__/
 *.py[cod]
 ._*

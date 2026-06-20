@@ -16,6 +16,21 @@ This package ships only the data required for the final 100 m grid workflow.
 - `data/provided/validation/ai_detection/final_models/*/combined/`: final validation outputs for the model comparison table.
 - `data/provided/validation/manual_compare_summary_final.csv`: model-comparison summary used for validation reporting.
 
+## Panorama Metadata
+
+- `data/provided/panorama/sample_panorama_metadata_100.csv`: 100-row sample of the filtered Amsterdam panorama metadata, including panorama IDs, timestamps, camera orientation, coordinates, and image URLs.
+- The full metadata table and raw panorama images are not redistributed.
+
+## YOLO26 Baseline
+
+- `data/provided/yolo/split_ids.csv`: deterministic YOLO train/validation/test split IDs for the 2,000-image validation set, with per-image box counts.
+- `data/provided/yolo/training_config.yml`: model, split, training, threshold-sweep, and evaluation configuration.
+- `data/provided/yolo/dataset_template.yaml`: YOLO dataset YAML template.
+- `data/provided/yolo/label_stats.csv`: split-level image and box counts.
+- `data/provided/yolo/val_threshold_sweep.csv`: validation confidence-threshold sweep.
+- `data/provided/yolo/test_metrics.csv`: held-out 300-image test metrics.
+- `data/provided/yolo/yolo26n_baseline_results.csv`: compact Supplementary Table S6 result table.
+
 ## Full-City Detections
 
 Full-city Gemini final detections are stored by view and year:
@@ -40,12 +55,12 @@ The manuscript-scale Gemini detections were generated through a GCS-backed batch
 - `data/provided/spatial/osm_raw/`: OSM POI and land-use features plus tag-class mapping and summaries.
 - `data/provided/spatial/surface_metrics_100m/`: green, water, building, road, and related surface metrics joined to `cell_id`.
 - `data/provided/spatial/bag/`: PDOK BAG `verblijfsobject` records and 100 m residential summaries.
-- `data/provided/spatial/waste_environment_presence_100m/`: presence-outcome association frame, model summaries, and heatmaps.
-- `data/provided/spatial/waste_environment_count_100m/`: count/rate-outcome association frame, model summaries, and heatmaps.
+- `data/provided/spatial/hotspots_grid_100m/overall/`: final overall 100 m Getis-Ord Gi* hotspot CSV/GPKG products for presence and normalized count-rate outcomes.
+- `data/provided/spatial/waste_environment_presence_100m/`: presence-outcome `analysis_frame.csv`, Spearman summaries, VIF/model summaries, negative-binomial coefficients, and heatmaps.
+- `data/provided/spatial/waste_environment_count_100m/`: count/rate-outcome `analysis_frame.csv`, Spearman summaries, VIF/model summaries, negative-binomial coefficients, and heatmaps.
 - `data/provided/spatial/waste_environment_spatial_presence_100m/`: spatial-model summaries for the 100 m presence workflow.
 
 ## Figures And Tables
 
-- `data/provided/figures/maintext/`: final manuscript-numbered main-text figures `Figure_1` through `Figure_8`; `figure_index.csv` maps figure numbers to titles, orientations, and source assets.
-- `data/provided/figures/supplementary/`: final supplementary figures.
-- `data/provided/tables/`: final supplementary tables.
+- Final manuscript figure PNG/PDF assets are not redistributed. Reproducibility figures are regenerated under `outputs/figures/generated/` by `scripts/08_build_figures.py`.
+- `data/provided/tables/`: final supplementary tables. In the 20260618 final supplement, `Table_S5_api_cost_estimates.csv` is the API-cost table and `Table_S6_yolo26n_baseline.csv` is the YOLO26n baseline table.

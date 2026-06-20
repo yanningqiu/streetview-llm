@@ -14,6 +14,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip-download", action="store_true", help="Reuse an existing metadata CSV supplied with --metadata-csv.")
     parser.add_argument("--metadata-csv", type=Path, default=None, help="Existing metadata CSV for image download/crop generation.")
     parser.add_argument("--max-items", type=int, default=20, help="Number of panoramas to fetch; default keeps the package workflow small.")
+    parser.add_argument("--limit", type=int, dest="max_items", help="Alias for --max-items; use --limit 100 for a small reproducible sample.")
     parser.add_argument("--metadata-page-size", type=int, default=50)
     parser.add_argument("--timeout-seconds", type=int, default=60)
     parser.add_argument("--grid-gpkg", type=Path, default=None)

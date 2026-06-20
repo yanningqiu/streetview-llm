@@ -1,0 +1,10 @@
+path: outputs/yolo26_baseline
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: cardboard
+  1: garbage_bag
+  2: litter
+  3: bulk_waste
+  4: other

@@ -1,0 +1,37 @@
+dataset:
+  manual_labels: data/provided/validation/human_annotation/project-4-at-2026-01-11-23-18-7f2e3460.json
+  images_required_for_training: not redistributed; rebuild/download validation crops
+    before training
+  classes:
+    0: cardboard
+    1: garbage_bag
+    2: litter
+    3: bulk_waste
+    4: other
+  split_manifest: data/provided/yolo/split_ids.csv
+  split_ratios:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+training:
+  model: yolo26n.pt
+  name: yolo26n_100ep
+  epochs: 100
+  imgsz: 640
+  batch: 8
+  seed: 42
+  deterministic: true
+evaluation:
+  threshold_sweep:
+  - 0.05
+  - 0.1
+  - 0.15
+  - 0.2
+  - 0.25
+  - 0.3
+  - 0.4
+  - 0.5
+  selected_confidence_threshold: 0.2
+  test_images: 300
+  litter_threshold_for_auxiliary_metric: 5
+code: scripts/15_yolo26_baseline.py
